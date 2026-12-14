@@ -114,7 +114,9 @@ configured problem schemas). That keeps a custom validation payload untouched.
 
 ## 🔌 Extending the Generator
 
-Features that live in other packages stay out of this one. Use the callback:
+Features that live in other packages stay out of this one. Use the callback. It requires
+the `Swashbuckle.AspNetCore.Annotations` and `Swashbuckle.AspNetCore.Filters` packages in the
+application:
 
 ```csharp
 using Swashbuckle.AspNetCore.Annotations;
@@ -156,42 +158,33 @@ builder.Services.AddCoreOpenApi(options =>
 | `OpenApiDocumentPatcher` | Applies the catalog to a serialized document. |
 | `JsonOnlyResponsesOperationFilter` | Removes redundant text media types. |
 | `CreatedWithLocationDocumentFilter` | Documents the `Location` header on `201`. |
-| `ProducesOkAttribute<T>` / `ProducesCreatedAttribute<T>` / `ProducesNoContentAttribute` | Response attributes. |
+| `ProducesOkAttribute<T>` / `ProducesCreatedAttribute<T>` / `ProducesNoContentAttribute` | Response attributes, from `CoreSystem.OpenApi`. |
 
 ---
 
 ## 🏗 Architecture
 
-```
-┌──────────────────────────────────────┐
-│  Your ASP.NET Core application       │
-└──────────────┬───────────────────────┘
-               │ AddCoreOpenApi / UseCoreOpenApi
-               ▼
-┌──────────────────────────────────────┐
-│  Core.OpenApi.Swashbuckle            │
-│  (SwaggerGen filters, document       │
-│   patcher, Swagger UI wiring)        │
-└──────────────┬───────────────────────┘
-               │ depends on
-               ▼
-┌──────────────────────────────────────┐
-│  Core.OpenApi                        │
-│  (contracts, options, attributes)     │
-└──────────────────────────────────────┘
+```text
+Your ASP.NET Core app
+        │  AddCoreOpenApi / UseCoreOpenApi
+        ▼
+Core.OpenApi.Swashbuckle   (filters, document patcher, Swagger UI)
+        │  depends on
+        ▼
+CoreSystem.OpenApi         (contracts, options, attributes)
 ```
 
-The provider builds on top of the dependency-free `Core.OpenApi` contracts:
-it registers Swagger generation, applies the shared filters and maps the patched
-document endpoint, while the base package keeps the options and attributes.
+The provider registers Swagger generation, applies the shared filters and maps the
+patched document endpoint. The base package `CoreSystem.OpenApi` supplies the options
+and attributes it builds on.
 
 ---
 
 ## 📖 Documentation
 
-- Getting Started
-- Configuration
-- Problem Responses
+- [Getting Started](https://federin.github.io/CoreSystem.OpenApi/Swashbuckle/GettingStarted/)
+- [Configuration](https://federin.github.io/CoreSystem.OpenApi/Swashbuckle/Configuration/)
+- [Problem Responses](https://federin.github.io/CoreSystem.OpenApi/Swashbuckle/ProblemResponses/)
 
 ---
 

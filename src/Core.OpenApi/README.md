@@ -67,15 +67,16 @@ public async Task<IActionResult> Create(CreateOrderRequest request)
 
 ## 🏗 Architecture
 
-The package is the dependency-free foundation: providers (such as Swashbuckle)
+The package is the foundation layer: it references `Microsoft.OpenApi` and the ASP.NET Core
+framework, but contains no provider code. Providers such as `CoreSystem.OpenApi.Swashbuckle`
 build on top of these contracts and options.
 
 ---
 
 ## 📖 Documentation
 
-- Getting Started
-- Configuration
+- [Getting Started](https://federin.github.io/CoreSystem.OpenApi/GettingStarted/)
+- [Response attributes](https://federin.github.io/CoreSystem.OpenApi/Attributes/)
 
 ---
 
