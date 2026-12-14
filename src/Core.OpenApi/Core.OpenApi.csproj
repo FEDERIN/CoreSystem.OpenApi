@@ -5,13 +5,16 @@
 		<Nullable>enable</Nullable>
 		<GeneratePackageOnBuild>true</GeneratePackageOnBuild>
 		<PackageId>CoreSystem.OpenApi</PackageId>
-		<Version>2.2.0</Version>
-		<AssemblyVersion>2.2.0.0</AssemblyVersion>
-		<FileVersion>2.2.0.0</FileVersion>
-		<InformationalVersion>2.2.0</InformationalVersion>
+		<Version>2.3.0</Version>
+		<AssemblyVersion>2.3.0.0</AssemblyVersion>
+		<FileVersion>2.3.0.0</FileVersion>
+		<InformationalVersion>2.3.0</InformationalVersion>
 		<Authors>Federin Pastor Gutierrez Ortiz</Authors>
 		<Description>Base contracts and models for the CoreSystem OpenAPI infrastructure.</Description>
 		<PackageReleaseNotes>
+			2.3.0: Removed unused OpenApiProblemResponsesOptions.Enabled property (problem responses
+			were already always registered; the flag was dead code). BREAKING for consumers that set
+			Enabled explicitly; remove the assignment. Minor bump by owner decision (consistent with prior breaking-behavior releases).
 			2.2.0: BREAKING. Default problem schemas are now CoreProblemDetails (replaces ProblemDetails)
 			and CoreValidationProblemDetails (replaces ValidationProblemDetails for the 400 response).
 			OpenApiProblemResponsesOptions.SchemaId defaults to CoreProblemDetails, ProblemSchemaIds
